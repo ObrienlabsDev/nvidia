@@ -1,7 +1,7 @@
 # NVIDIA OpenShell
 20261123
 
-see #4
+see https://github.com/ObrienlabsDev/nvidia/issues/4
 
 # Use Cases
 
