@@ -14,5 +14,9 @@ see larger devices.csv at https://github.com/GoogleDistributedCloud/GDCBareMetal
 - 16G RTX-5000 - RHCOS (Turing gen)
 - 4G RTX-P1000 - ubuntu 24 8700H 64G (Pascal gen - too old) 
 
+## NVIDIA Validation
+### NVLINK bandwidth testing
+- NVLink - https://github.com/ObrienlabsDev/blog/issues/234 via https://github.com/NVIDIA/nvbandwidth
+
 # Projects
 - [OpenShell](openshell.md)
