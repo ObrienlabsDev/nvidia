@@ -52,14 +52,26 @@ Registry credentials and a License ID for 3-4 dev deployments plus additional de
 ### Deployment Sizing
 https://private.docs.cohere.com/docs/compute-requirements#cpu-compute
 
-72 vCPUs and 292G vRAM on a recommended 10 node (8-16vCPU/32-64G), min 1 node kubernetes cluster on ia64/amd64/x86-64 images.
-
+#### GPU
 The minimum requirements of a production deployment of North as of Dec 2026 is 2 x H100/A100s at 80G each = 160G VRAM.
 
 There is mention of RTX-6000 (Blackwell?) capability early 2026 - support here would aide us for non-DC or professional GPU support 
-The standard deployment is 3 GPU containers (North mini, compass and parse)
+The standard deployment is 3 GPU containers (North mini, "packed" compass and parse)
+
+- North mini = 
+- Packed compass (Embed and Rerank) = 1 H100/A100 = 80G vRAM
+- Parse = 1 H100/A100 = 80G vRAM
+- Note: vision parser needs its own H100/A100 per instance.
+
+   
+#### CPU
+For CPU requirements: 72 vCPUs and 292G ram on a recommended 10 node (8-16vCPU/32-64G), min 1 node kubernetes cluster on ia64/amd64/x86-64 images, along with 1.5Tb (2 x 768) minimum model extraction space (https://private.docs.cohere.com/docs/storage-requirements#node-level-storage-for-container-images).
+
+
+
 ### Production Cluster
-Single node Openstack (SNO) with Openstack AI under North 2.  Hardware supports the 72 vCPU and  
+Single node Openstack (SNO) with Openstack AI under North 2.  Hardware supports the 72 vCPU, 160g ram and 292g vram (with full NVLink 4 support) requirements.  
+
 ### Dev Clusters
 #### 3 node OCP cluster with 384G ram, 96 vCores and 104G vRAM across 4 GPUs
 This cluster is on 3 128g/32vCore machines - one of which is running NV4 NVLink 3 to shadow the production system but with a subset of vRAM.
@@ -109,7 +121,7 @@ Can we get allowlisted access to tabs/content specific to deployment partners on
 ## Pending Requests Summary
 - dev license IDs and registry credentials
 - DGX spark capability via internal cohere team
-- 
+- Discussion on the technical dev minimums on the 292G ram and 
 
 
 
