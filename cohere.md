@@ -161,7 +161,7 @@ Can we get allowlisted access to tabs/content specific to deployment partners on
 ## Pending Requests Summary
 - dev license IDs and registry credentials
 - DGX spark capability via internal cohere team
-- Discussion on the technical dev minimums on the 292G ram and 
+- Discussion on the technical dev minimums on the 292G ram, 72 vCores and 160g vram requirements towards the goal of shadowing/testing/preparing-for the production deployment. 
 
 
 
