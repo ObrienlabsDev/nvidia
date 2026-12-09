@@ -151,12 +151,12 @@ As of 9 Dec we are still on 2.1.3 https://private.docs.cohere.com/changelog
 ### Hugging Face
 https://huggingface.co/CohereLabs
 
-
 ## 4 - Support
 A Buganizer, Jira or git reference would be helpful tracking existing or originated deployment/runtime issues with the framework.
 
 ### Private Documentation
 Can we get allowlisted access to tabs/content specific to deployment partners on sites such as the following.
+https://private.docs.cohere.com/docs
 
 ## Pending Requests Summary
 - dev license IDs and registry credentials
