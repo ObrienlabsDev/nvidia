@@ -49,8 +49,12 @@ Plan is one or a combination of the following
 Registry credentials and a License ID for 3-4 dev deployments plus additional developers on the team (excluding production deployment)
 
 ### 2 - Deployments
-https://private.docs.cohere.com/docs/compute-requirements
+https://private.docs.cohere.com/docs/compute-requirements#cpu-compute
+
+72 vCPUs and 292G vRAM on a recommended 10 node (8-16vCPU/32-64G), min 1 node kubernetes cluster on ia64/amd64/x86-64 images.
+
 The minimum requirements of a production deployment of North as of Dec 2026 is 2 x H100/A100s at 80G each = 160G VRAM.
+
 There is mention of RTX-6000 (Blackwell?) capability early 2026 - support here would aide us for non-DC or professional GPU support 
 The standard deployment is 3 GPU containers (North mini, compass and parse)
 #### Production Cluster
@@ -60,7 +64,8 @@ Single node Openstack (SNO) with Openstack AI under North 2.  Hardware supports 
 
 #### Minor: aarch64/arm64 support - for DGX Spark
 North is focused on ia64/amd64 images but there has been mention of DGX Spark support in March 2026.  The arm64 support would help with dev testing via offloaded model API support or minimal north deployment on the 128G 20 core machine.
-Can we connect with the team that is developing the DGX Spark GB10/GB300 capability
+I would expect the internal team that is working out Grace Blackwell GB300 or DGX superpod Vera Rubin capabilities around the ARM based processors would have dev/testing support for the GB10 chip.
+Can we connect with the team that is developing the DGX Spark GB10/GB300 capability.
 https://cohere.com/blog/cohere-sovereign-ai-nvidia
 
 March 2026
@@ -71,10 +76,10 @@ We will make these models, and an optimized version of our agentic North platfor
 
 #### Hybrid deployment Testing
 Support for systems without full GPU VRAM capability would be good - such as external model hosting via the API connector - where the cluster is CPU only or mixed CPU/GPU.
-I would expect the internal team that is working out Grace Blackwell GB300 or DGX superpod Vera Rubin capabilities around the ARM based processors would have dev/testing support for the GB10 chip.
 
 #### Production Install
 Full H100, H200 level deployment 
+
 #### OCP deployment
 We will be following the OCP deployment variant below as primary.
 https://private.docs.cohere.com/docs/advanced/feature-enablement/sandbox-openshift
