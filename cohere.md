@@ -43,12 +43,13 @@ Plan is one or a combination of the following
 - air-gapped chart/image bundles
 - 
 
-## Partner Email
+# Partner Email
 
-### 1 - Dev/Staging Licenses/Keys
+## 1 - Dev/Staging Licenses/Keys
 Registry credentials and a License ID for 3-4 dev deployments plus additional developers on the team (excluding production deployment)
 
-### 2 - Deployments
+## 2 - Deployments
+### Deployment Sizing
 https://private.docs.cohere.com/docs/compute-requirements#cpu-compute
 
 72 vCPUs and 292G vRAM on a recommended 10 node (8-16vCPU/32-64G), min 1 node kubernetes cluster on ia64/amd64/x86-64 images.
@@ -57,12 +58,20 @@ The minimum requirements of a production deployment of North as of Dec 2026 is 2
 
 There is mention of RTX-6000 (Blackwell?) capability early 2026 - support here would aide us for non-DC or professional GPU support 
 The standard deployment is 3 GPU containers (North mini, compass and parse)
-#### Production Cluster
+### Production Cluster
 Single node Openstack (SNO) with Openstack AI under North 2.  Hardware supports the 72 vCPU and  
-#### Dev Clusters
+### Dev Clusters
+#### 3 node OCP cluster with 384G ram, 96 vCores and 104G vRAM across 4 GPUs
+This cluster is on 3 128g/32vCore machines - one of which is running NV4 NVLink 3 to shadow the production system but with a subset of vRAM.
+The cluster satisfies the ram and core count but not the vram requirement.
+
+#### 10 node OCP cluster with 240G ram, 180 vCores and no GPUs
+This cluster will exercise the cpu only - hybrid API to model deployment.
+This cluster only satisfies the core count, not the ram and vram requirements.
 
 
-#### Minor: aarch64/arm64 support - for DGX Spark
+### Minor: aarch64/arm64 support - for DGX Spark
+This single node device can either exercise the Cohere ARM deployment or act as a test remote model API target.
 North is focused on ia64/amd64 images but there has been mention of DGX Spark support in March 2026.  The arm64 support would help with dev testing via offloaded model API support or minimal north deployment on the 128G 20 core machine.
 I would expect the internal team that is working out Grace Blackwell GB300 or DGX superpod Vera Rubin capabilities around the ARM based processors would have dev/testing support for the GB10 chip.
 Can we connect with the team that is developing the DGX Spark GB10/GB300 capability.
@@ -74,30 +83,30 @@ We will make these models, and an optimized version of our agentic North platfor
 ```
 
 
-#### Hybrid deployment Testing
+### Hybrid deployment Testing
 Support for systems without full GPU VRAM capability would be good - such as external model hosting via the API connector - where the cluster is CPU only or mixed CPU/GPU.
 
-#### Production Install
+### Production Install
 Full H100, H200 level deployment 
 
-#### OCP deployment
+### OCP deployment
 We will be following the OCP deployment variant below as primary.
 https://private.docs.cohere.com/docs/advanced/feature-enablement/sandbox-openshift
 
-### 3 - Artifacts
+## 3 - Artifacts
 #### Versioning 
 We see North 2.1.3 as of 1st Dec 2026, can we be kept up to date on the release cadence for the next 6 months at a partner level so we can plan for updates as required depending on the feature flag list.
 
-#### replicated.app
-#### Hugging Face
+### replicated.app
+### Hugging Face
 
-### 4 - Support
+## 4 - Support
 A Buganizer, Jira or git reference would be helpful tracking existing or originated deployment/runtime issues with the framework.
 
-#### Private Documentation
+### Private Documentation
 Can we get allowlisted access to tabs/content specific to deployment partners on sites such as the following.
 
-### Pending Requests Summary
+## Pending Requests Summary
 - dev license IDs and registry credentials
 - DGX spark capability via internal cohere team
 - 
@@ -106,6 +115,6 @@ Can we get allowlisted access to tabs/content specific to deployment partners on
 
 
 
-## Deployment
+# My Deployments
 - https://github.com/ObrienlabsDev/nvidia/issues/5
 
