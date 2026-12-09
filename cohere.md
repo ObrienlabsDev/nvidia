@@ -47,6 +47,24 @@ Plan is one or a combination of the following
 
 ## 1 - Dev/Staging Licenses/Keys
 Registry credentials and a License ID for 3-4 dev deployments plus additional developers on the team (excluding production deployment)
+see https://private.docs.cohere.com/docs/install/registry-authenticate
+- A Partner evaluation replicated license per dev cluster
+- helm.cohere.com (see helm login via --username --password)
+ and oci://helm.cohere.com/north/stable/cohere-eno
+- docker login via registry.cohere.com
+- cosign support when verifying image signatures off github.com ( install https://github.com/sigstore/cosign/releases/latest/download/cosign-linux-amd64 )
+- we should not need the inference API key except for types of dev deployments with offloading.
+Cover off "North application entitlement"
+
+
+### replicated.com proxy requirements
+Discuss any requirements on pulling image artifacts via replicated.com.  While we are not air-gapped we should cover off this - in particular licensing.
+https://docs.replicated.com/vendor/licenses-about
+see
+https://docs.cohere.com/docs/single-container-on-private-clouds
+
+proxy.replicated.com and proxy-auth.replicated.com
+see https://docs.replicated.com/enterprise/installing-general-requirements#firewall-openings-for-online-installations
 
 ## 2 - Deployments
 ### Deployment Sizing
@@ -62,24 +80,27 @@ The standard deployment is 3 GPU containers (North mini, "packed" compass and pa
 - Packed compass (Embed and Rerank) = 1 H100/A100 = 80G vRAM
 - Parse = 1 H100/A100 = 80G vRAM
 - Note: vision parser needs its own H100/A100 per instance.
-
    
 #### CPU
 For CPU requirements: 72 vCPUs and 292G ram on a recommended 10 node (8-16vCPU/32-64G), min 1 node kubernetes cluster on ia64/amd64/x86-64 images, along with 1.5Tb (2 x 768) minimum model extraction space (https://private.docs.cohere.com/docs/storage-requirements#node-level-storage-for-container-images).
 
-
-
 ### Production Cluster
-Single node Openstack (SNO) with Openstack AI under North 2.  Hardware supports the 72 vCPU, 160g ram and 292g vram (with full NVLink 4 support) requirements.  
+Single node Openstack (SNO) with Openstack AI under North 2.  Hardware supports the 72 vCPU, 292g vram and 160g vram (with full NVLink 4 support) requirements.  
 
 ### Dev Clusters
-#### 3 node OCP cluster with 384G ram, 96 vCores and 104G vRAM across 4 GPUs
-This cluster is on 3 128g/32vCore machines - one of which is running NV4 NVLink 3 to shadow the production system but with a subset of vRAM.
-The cluster satisfies the ram and core count but not the vram requirement.
+If there is any deployment artifacts or license particulars that favor/pin/label/require A100, H100, H200 GPUs - can we relax these for dev deployments.
 
-#### 10 node OCP cluster with 240G ram, 180 vCores and no GPUs
+#### 3 node OCP cluster with 384G ram, 96 vCores and 104G vRAM across 4 GPUs
+This cluster is on 3 128g/32vCore machines with 1 RTX-A6000, 2 RTX-A4500, 1 RTX-A4000 - where the 4500s run NV4 NVLink 3 to shadow nvlink issues in the production system but with a subset of vRAM.  The production system is SNO not distributed yet.
+The cluster satisfies the ram and core count but not the vram requirement and will be significantly shower across PCIx8 and 10gbps ethernet.
+
+#### 10 node OCP cluster with 240G ram, 188 vCores and no GPUs
 This cluster will exercise the cpu only - hybrid API to model deployment.
 This cluster only satisfies the core count, not the ram and vram requirements.
+
+#### SNO single node openshift - only for OCP SNO shadowing
+Currently on a 128G single node with a minimal 16G RTX GPU for operator testing.
+RHCOS OCP 4.22.18 https://docs.redhat.com/en/documentation/openshift_container_platform/4.22/html/installing_on_a_single_node/preparing-to-install-sno
 
 
 ### Minor: aarch64/arm64 support - for DGX Spark
@@ -94,12 +115,20 @@ March 2026
 We will make these models, and an optimized version of our agentic North platform, available on NVIDIA DGX Spark, bringing a high-performance, locally run enterprise workstation to Spark owners and customers.
 ```
 
-
 ### Hybrid deployment Testing
 Support for systems without full GPU VRAM capability would be good - such as external model hosting via the API connector - where the cluster is CPU only or mixed CPU/GPU.
 
+#### NVAIE collocation
+There may be a requirement to deploy NVAIE (NVIDIA AI Enterprise) beside the North + OCP AI framework.  This will be discussed but for now our focus is North on top of OCP AI.
+- https://docs.nvidia.com/run-ai/self-hosted/documentation/installation-and-configuration/overview#kubernetes-and-openshift
+- https://docs.nvidia.com/datacenter/cloud-native/openshift/latest/nvaie-with-ocp.html
+
+#### Discuss DELL North reference architecture
+Dell has published an RA for north - we should review this doc as a team and discuss whether we will be utilizing anything from it - in particular Dell specific deployment artifacts.
+https://www.dell.com/en-us/infohub/articles/solution-guide-agentic-ai-in-the-enterprise-with-cohere-north
+
 ### Production Install
-Full H100, H200 level deployment 
+Full NVL H100, H200 level deployment 
 
 ### OCP deployment
 We will be following the OCP deployment variant below as primary.
@@ -108,9 +137,20 @@ https://private.docs.cohere.com/docs/advanced/feature-enablement/sandbox-openshi
 ## 3 - Artifacts
 #### Versioning 
 We see North 2.1.3 as of 1st Dec 2026, can we be kept up to date on the release cadence for the next 6 months at a partner level so we can plan for updates as required depending on the feature flag list.
+As of 9 Dec we are still on 2.1.3 https://private.docs.cohere.com/changelog
+```
+2.1.3
+	•	Platform Version: v2.1.3 (previous: v2.1.2)
+	•	North App Version: v0.408.6 (previous: v0.408.5)
+	•	Compass Chart Version: v5.24.11 (previous: v5.24.11)
+	•	Compass App Version: v0.108.5 (previous: v0.108.5)
+```
 
 ### replicated.app
+
 ### Hugging Face
+https://huggingface.co/CohereLabs
+
 
 ## 4 - Support
 A Buganizer, Jira or git reference would be helpful tracking existing or originated deployment/runtime issues with the framework.
