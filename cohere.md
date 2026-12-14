@@ -16,6 +16,9 @@ Private docs
 ## Requirements
 
 ## Analysis
+### North Architecture
+- https://private.docs.cohere.com/docs/kubernetes-components#architecture
+- 
 
 ## Design Issues
 
@@ -180,3 +183,6 @@ https://private.docs.cohere.com/docs
 ### P2: Partner status mail
 ### P3: Cohere supplied deployment templates
 ### P4: Minimal/Reduced deployment config - below 290G version
+### P5: DGX Spark North deployment
+- March 2026 https://github.com/ObrienlabsDev/cohere-air-gapped-llm/issues/2
+###
