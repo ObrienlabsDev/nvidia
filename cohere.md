@@ -166,6 +166,14 @@ A Buganizer, Jira or git reference would be helpful tracking existing or origina
 Can we get allowlisted access to tabs/content specific to deployment partners on sites such as the following.
 https://private.docs.cohere.com/docs
 
+
+
+
+
+# My Deployments
+- https://github.com/ObrienlabsDev/nvidia/issues/5
+
+
 ## Pending Requests Summary
 - dev license IDs and registry credentials - Partner NFR/Evaluation Replicated License and K8s Entitlement Secret as well as Registry pull access on proxy.replicated.com and runtime license secret entitlements for North v2.0.x (North app), Cohere Compass and embed, rerank optionally vision parser repos.
 - Optionally Partner API/Model vault keys - for online model/api calls
@@ -175,12 +183,6 @@ https://private.docs.cohere.com/docs
 - Cohere landing zone/poc configurations specific to or generic from OCP (or does Cohere have an RI for Openshift and/or Openshift AI)
 -  
 
-
-
-
-
-# My Deployments
-- https://github.com/ObrienlabsDev/nvidia/issues/5
 
 
 # Pending
