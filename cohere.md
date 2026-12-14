@@ -19,7 +19,7 @@ Private docs
 
 ## Design Issues
 
-## Plan
+## Deployment Plans
 Plan is one or a combination of the following
 - 3 x 128G 32core 13/14 gen intel systems for the 3 node k8s cluster (with RTX cards as required) - this would satisfy the 72 core count and 290G ram - but not the 140 x 3 = 420G vram requirement
 - combination of local (128G DGX spark) and offsite models connected by remote API
@@ -173,3 +173,10 @@ https://private.docs.cohere.com/docs
 # My Deployments
 - https://github.com/ObrienlabsDev/nvidia/issues/5
 
+
+# Pending
+## 20261214
+### P1: Licenses
+### P2: Partner status mail
+### P3: Cohere supplied deployment templates
+### P4: Minimal/Reduced deployment config - below 290G version
