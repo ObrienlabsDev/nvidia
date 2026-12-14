@@ -23,6 +23,8 @@ Private docs
 ## Design Issues
 
 ## Deployment Plans
+Cohere recommends gitops - as in ArgoCD - where helm deployments are for local/pocs - we can use either.  https://private.docs.cohere.com/docs/deployment-model
+
 Plan is one or a combination of the following
 - 3 x 128G 32core 13/14 gen intel systems for the 3 node k8s cluster (with RTX cards as required) - this would satisfy the 72 core count and 290G ram - but not the 140 x 3 = 420G vram requirement
 - combination of local (128G DGX spark) and offsite models connected by remote API
