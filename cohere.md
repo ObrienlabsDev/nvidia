@@ -169,7 +169,9 @@ https://private.docs.cohere.com/docs
 ## Pending Requests Summary
 - dev license IDs and registry credentials
 - DGX spark capability via internal cohere team
-- Discussion on the technical dev minimums on the 292G ram, 72 vCores and 160g vram requirements towards the goal of shadowing/testing/preparing-for the production deployment. 
+- Discussion on the technical dev minimums on the 292G ram, 72 vCores and 160g vram requirements towards the goal of shadowing/testing/preparing-for the production deployment.  Suggested lower model sizes and 3+3 k8s cluster configs (256g ram, 64 cores across 2 machines for worker nodes and 3 x 16g and 60 cores for control plane)
+- Cohere landing zone/poc configurations specific to or generic from OCP
+-  
 
 
 
