@@ -167,10 +167,12 @@ Can we get allowlisted access to tabs/content specific to deployment partners on
 https://private.docs.cohere.com/docs
 
 ## Pending Requests Summary
-- dev license IDs and registry credentials
-- DGX spark capability via internal cohere team
+- dev license IDs and registry credentials - Partner NFR/Evaluation Replicated License and K8s Entitlement Secret as well as Registry pull access on proxy.replicated.com and runtime license secret entitlements for North v2.0.x (North app), Cohere Compass and embed, rerank optionally vision parser repos.
+- Optionally Partner API/Model vault keys - for online model/api calls
+- deployment methods for ArgoCD with Helm 4 as a backup.
+- - DGX spark capability via internal cohere team
 - Discussion on the technical dev minimums on the 292G ram, 72 vCores and 160g vram requirements towards the goal of shadowing/testing/preparing-for the production deployment.  Suggested lower model sizes and 3+3 k8s cluster configs (256g ram, 64 cores across 2 machines for worker nodes and 3 x 16g and 60 cores for control plane)
-- Cohere landing zone/poc configurations specific to or generic from OCP
+- Cohere landing zone/poc configurations specific to or generic from OCP (or does Cohere have an RI for Openshift and/or Openshift AI)
 -  
 
 
