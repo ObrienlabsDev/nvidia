@@ -6,6 +6,7 @@
 ## Dell
 ### iDRAC
 - https://github.com/dell/iDRAC-Redfish-Scripting
+- https://www.dell.com/support/kbdoc/en-ca/000176472/idrac-cmc-openmanage-enterprise-openmanage-integration-with-microsoft-windows-admin-center-openmanage-integration-with-servicenow-and-dpat-trial-licenses
 
 # NVIDIA Equipment Inventory
 see larger devices.csv at https://github.com/GoogleDistributedCloud/GDCBareMetal/blob/main/src/bmctl/devices.csv
