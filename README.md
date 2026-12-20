@@ -1,6 +1,12 @@
 # NVIDIA CUDA Systems Engineering, Development, Devops
 20261121
 
+# Rack Servers
+## Lenovo
+## Dell
+### iDRAC
+- https://github.com/dell/iDRAC-Redfish-Scripting
+
 # NVIDIA Equipment Inventory
 see larger devices.csv at https://github.com/GoogleDistributedCloud/GDCBareMetal/blob/main/src/bmctl/devices.csv
 
