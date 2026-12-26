@@ -35,6 +35,8 @@ https://github.com/ObrienlabsDev/nvidia/issues/9
 
 <img width="776" height="398" alt="Screenshot 2026-12-25 at 19 49 11" src="https://github.com/user-attachments/assets/303b07c5-3e20-487b-986a-fa8a619f053e" />
 
+And the case temperature drops from 46c to 35c as expected as the GPU operator lowers the idle gpu frequency.
+
 ```
 @mbp8 13900ksd % cat << EOF | oc create -f -
 
