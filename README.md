@@ -22,6 +22,93 @@ see larger devices.csv at https://github.com/GoogleDistributedCloud/GDCBareMetal
 - 4G RTX-P1000 - ubuntu 24 8700H 64G (Pascal gen - too old) 
 
 ## NVIDIA Validation
+
+### NFD (Node Function Discovery) and GPU Operator for OCP 4.22 on dual RTX-A4500 NVL4 cards
+
+
+see 
+https://github.com/ObrienlabsDev/nvidia/issues/9
+
+<img width="1326" height="941" alt="Screenshot 2026-12-25 at 19 45 15" src="https://github.com/user-attachments/assets/ae53cbaf-ccac-4b60-8f89-f801964689ab" />
+
+<img width="1368" height="616" alt="Screenshot 2026-12-25 at 19 00 06" src="https://github.com/user-attachments/assets/140bf229-fd15-492d-be74-713b1010d146" />
+
+<img width="776" height="398" alt="Screenshot 2026-12-25 at 19 49 11" src="https://github.com/user-attachments/assets/303b07c5-3e20-487b-986a-fa8a619f053e" />
+
+```
+@mbp8 13900ksd % cat << EOF | oc create -f -
+
+apiVersion: v1
+kind: Pod
+metadata:
+  name: cuda-vectoradd
+spec:
+  restartPolicy: OnFailure
+  containers:
+  - name: cuda-vectoradd
+    image: "nvcr.io/nvidia/k8s/cuda-sample:vectoradd-cuda12.5.0-ubi8"
+    resources:
+      limits:
+        nvidia.com/gpu: 1
+EOF
+pod/cuda-vectoradd created
+@mbp8 13900ksd % oc logs cuda-vectoradd
+[Vector addition of 50000 elements]
+Copy input data from the host memory to the CUDA device
+CUDA kernel launch with 196 blocks of 256 threads
+Copy output data from the CUDA device to the host memory
+Test PASSED
+Done
+@mbp8 13900ksd % oc project nvidia-gpu-operator
+Now using project "nvidia-gpu-operator" on server "https://api.dual4500.obrienlabs.dev:6443".
+@mbp8 13900ksd % oc get pod -owide -lopenshift.driver-toolkit=true
+NAME                                           READY   STATUS    RESTARTS   AGE   IP            NODE                NOMINATED NODE   READINESS GATES
+nvidia-driver-daemonset-9.8.20261006-0-8hqv5   2/2     Running   0          10m   10.128.0.70   40-ed-00-a2-eb-55   <none>           <none>
+@mbp8 13900ksd % oc exec -it nvidia-driver-daemonset-9.8.20261006-0-8hqv5 -- nvidia-smi
+Sat Dec 26 00:39:24 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.91.07              Driver Version: 595.91.07      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA RTX A4500               On  |   00000000:01:00.0 Off |                  Off |
+| 30%   43C    P8             24W /  200W |       1MiB /  20470MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  NVIDIA RTX A4500               On  |   00000000:02:00.0 Off |                  Off |
+| 30%   41C    P8             24W /  200W |       1MiB /  20470MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+@mbp8 13900ksd % oc get nodes -o json |                                                
+jq '.items[] | {
+  node: .metadata.name,
+  nvidiaPCI: .metadata.labels["feature.node.kubernetes.io/pci-10de.present"],
+  gpuCapacity: .status.capacity["nvidia.com/gpu"],
+  gpuAllocatable: .status.allocatable["nvidia.com/gpu"]
+}'
+{
+  "node": "40-ed-00-a2-eb-55",
+  "nvidiaPCI": "true",
+  "gpuCapacity": "2",
+  "gpuAllocatable": "2"
+}
+@mbp8 13900ksd % oc get nodes -o wide                                                  
+NAME                STATUS   ROLES                         AGE     VERSION   INTERNAL-IP     EXTERNAL-IP   OS-IMAGE                                                KERNEL-VERSION                 CONTAINER-RUNTIME
+40-ed-00-a2-eb-55   Ready    control-plane,master,worker   4d22h   v1.35.8   192.168.0.173   <none>        Red Hat Enterprise Linux CoreOS 9.8.20261006-0 (Plow)   5.14.0-687.55.1.el9_8.x86_64   cri-o://1.35.9-12.rhaos4.22.git4c168db.el9
+
+```
+
+
 ### NVLINK bandwidth testing
 - NVLink - https://github.com/ObrienlabsDev/blog/issues/234 via https://github.com/NVIDIA/nvbandwidth
 ```
@@ -154,90 +241,6 @@ GPU 1: NVIDIA RTX A4500 (UUID: GPU-b8cb79ee-a160-41d1-58e1-e6ff54fda49b)
 
 ```
 
-### NFD (Node Function Discovery) and GPU Operator for OCP 4.22 on dual RTX-A4500 NVL4 cards
-
-
-see 
-https://github.com/ObrienlabsDev/nvidia/issues/9
-
-<img width="1326" height="941" alt="Screenshot 2026-12-25 at 19 45 15" src="https://github.com/user-attachments/assets/ae53cbaf-ccac-4b60-8f89-f801964689ab" />
-
-<img width="1368" height="616" alt="Screenshot 2026-12-25 at 19 00 06" src="https://github.com/user-attachments/assets/140bf229-fd15-492d-be74-713b1010d146" />
-
-<img width="776" height="398" alt="Screenshot 2026-12-25 at 19 49 11" src="https://github.com/user-attachments/assets/303b07c5-3e20-487b-986a-fa8a619f053e" />
-
-```
-michaelobrien@mbp8 13900ksd % cat << EOF | oc create -f -
-
-apiVersion: v1
-kind: Pod
-metadata:
-  name: cuda-vectoradd
-spec:
-  restartPolicy: OnFailure
-  containers:
-  - name: cuda-vectoradd
-    image: "nvcr.io/nvidia/k8s/cuda-sample:vectoradd-cuda12.5.0-ubi8"
-    resources:
-      limits:
-        nvidia.com/gpu: 1
-EOF
-pod/cuda-vectoradd created
-michaelobrien@mbp8 13900ksd % oc logs cuda-vectoradd
-[Vector addition of 50000 elements]
-Copy input data from the host memory to the CUDA device
-CUDA kernel launch with 196 blocks of 256 threads
-Copy output data from the CUDA device to the host memory
-Test PASSED
-Done
-michaelobrien@mbp8 13900ksd % oc project nvidia-gpu-operator
-Now using project "nvidia-gpu-operator" on server "https://api.dual4500.obrienlabs.dev:6443".
-michaelobrien@mbp8 13900ksd % oc get pod -owide -lopenshift.driver-toolkit=true
-NAME                                           READY   STATUS    RESTARTS   AGE   IP            NODE                NOMINATED NODE   READINESS GATES
-nvidia-driver-daemonset-9.8.20261006-0-8hqv5   2/2     Running   0          10m   10.128.0.70   40-ed-00-a2-eb-55   <none>           <none>
-michaelobrien@mbp8 13900ksd % oc exec -it nvidia-driver-daemonset-9.8.20261006-0-8hqv5 -- nvidia-smi
-Sat Dec 26 00:39:24 2026       
-+-----------------------------------------------------------------------------------------+
-| NVIDIA-SMI 595.91.07              Driver Version: 595.91.07      CUDA Version: 13.2     |
-+-----------------------------------------+------------------------+----------------------+
-| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
-| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
-|                                         |                        |               MIG M. |
-|=========================================+========================+======================|
-|   0  NVIDIA RTX A4500               On  |   00000000:01:00.0 Off |                  Off |
-| 30%   43C    P8             24W /  200W |       1MiB /  20470MiB |      0%      Default |
-|                                         |                        |                  N/A |
-+-----------------------------------------+------------------------+----------------------+
-|   1  NVIDIA RTX A4500               On  |   00000000:02:00.0 Off |                  Off |
-| 30%   41C    P8             24W /  200W |       1MiB /  20470MiB |      0%      Default |
-|                                         |                        |                  N/A |
-+-----------------------------------------+------------------------+----------------------+
-
-+-----------------------------------------------------------------------------------------+
-| Processes:                                                                              |
-|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
-|        ID   ID                                                               Usage      |
-|=========================================================================================|
-|  No running processes found                                                             |
-+-----------------------------------------------------------------------------------------+
-michaelobrien@mbp8 13900ksd % oc get nodes -o json |                                                
-jq '.items[] | {
-  node: .metadata.name,
-  nvidiaPCI: .metadata.labels["feature.node.kubernetes.io/pci-10de.present"],
-  gpuCapacity: .status.capacity["nvidia.com/gpu"],
-  gpuAllocatable: .status.allocatable["nvidia.com/gpu"]
-}'
-{
-  "node": "40-ed-00-a2-eb-55",
-  "nvidiaPCI": "true",
-  "gpuCapacity": "2",
-  "gpuAllocatable": "2"
-}
-michaelobrien@mbp8 13900ksd % oc get nodes -o wide                                                  
-NAME                STATUS   ROLES                         AGE     VERSION   INTERNAL-IP     EXTERNAL-IP   OS-IMAGE                                                KERNEL-VERSION                 CONTAINER-RUNTIME
-40-ed-00-a2-eb-55   Ready    control-plane,master,worker   4d22h   v1.35.8   192.168.0.173   <none>        Red Hat Enterprise Linux CoreOS 9.8.20261006-0 (Plow)   5.14.0-687.55.1.el9_8.x86_64   cri-o://1.35.9-12.rhaos4.22.git4c168db.el9
-
-```
 
 # Projects
 - [OpenShell](openshell.md)
